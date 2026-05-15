@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maísa Becker | Psicóloga Clínica – Brusque, SC</title>
+  <meta name="description" content="Psicóloga Clínica e Gestalt-terapeuta. Atendimento online e presencial em Brusque/SC. CRP 12/17531.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS ──────────────────────────────── */
+    :root {
+      --deep:      #223D2C;
+      --sage:      #63755A;
+      --olive:     #6B823C;
+      --mid:       #99A285;
+      --mint:      #DAEBC3;
+      --mint-dim:  rgba(218,235,195,.4);
+      --cream:     #FAF8F4;
+      --cream-2:   #F2EEE8;
+      --white:     #FFFFFF;
+      --text:      #2A3525;
+      --text-muted:#6B7A5E;
+      --border:    rgba(99,117,90,.18);
+      --radius-sm: 8px;
+      --radius:    16px;
+      --radius-lg: 24px;
+      --ease:      cubic-bezier(.4,0,.2,1);
+      --fast:      150ms;
+      --mid-t:     280ms;
+      --slow:      420ms;
+    }
+
+    /* ── RESET ───────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+    body {
+      font-family:'Raleway', sans-serif;
+      background:var(--cream);
+      color:var(--text);
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    img { display:block; max-width:100%; }
+    a { color:inherit; text-decoration:none; }
+    ul { list-style:none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+
+    /* ── UTILS ───────────────────────────────── */
+    .container { max-width:1120px; margin:0 auto; padding:0 clamp(1.25rem,5vw,2.5rem); }
+    .tag {
+      display:inline-block;
+      font-size:.68rem; font-weight:700;
+      letter-spacing:.25em; text-transform:uppercase;
+      color:var(--olive); margin-bottom:.9rem;
+    }
+    .h1 {
+      font-family:'Lora', serif;
+      font-size:clamp(2.2rem,5vw,3.6rem);
+      font-weight:700; line-height:1.15; color:var(--deep);
+    }
+    .h2 {
+      font-family:'Lora', serif;
+      font-size:clamp(1.8rem,3.5vw,2.8rem);
+      font-weight:600; line-height:1.2; color:var(--deep);
+    }
+    .h2 em { font-style:italic; color:var(--olive); }
+    .lead { font-size:1.05rem; line-height:1.85; color:var(--text-muted); }
+    .divider {
+      width:44px; height:3px;
+      background:linear-gradient(90deg, var(--olive), var(--mint));
+      border-radius:99px; margin:.75rem 0 1.5rem;
+    }
+
+    /* ── SCROLL REVEAL ───────────────────────── */
+    .reveal {
+      opacity:0; transform:translateY(24px);
+      transition:opacity var(--slow) var(--ease), transform var(--slow) var(--ease);
+    }
+    .reveal.d1 { transition-delay:80ms; }
+    .reveal.d2 { transition-delay:160ms; }
+    .reveal.d3 { transition-delay:240ms; }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* ── WPP FLOAT ───────────────────────────── */
+    .wpp-float {
+      position:fixed; bottom:1.75rem; right:1.75rem; z-index:900;
+      width:56px; height:56px; border-radius:50%;
+      background:#25D366;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 6px 24px rgba(37,211,102,.35);
+      transition:transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+      animation:wpp-pulse 3s ease-in-out infinite;
+    }
+    .wpp-float:hover { transform:scale(1.1); animation:none; box-shadow:0 8px 32px rgba(37,211,102,.5); }
+    .wpp-float:focus-visible { outline:3px solid #25D366; outline-offset:3px; }
+    .wpp-float svg { width:28px; height:28px; fill:#fff; }
+    @keyframes wpp-pulse {
+      0%,100% { box-shadow:0 6px 24px rgba(37,211,102,.35); }
+      50%      { box-shadow:0 6px 36px rgba(37,211,102,.6); }
+    }
+
+    /* ── NAVBAR ──────────────────────────────── */
+    .navbar {
+      position:fixed; inset:0 0 auto; z-index:800;
+      padding:.75rem clamp(1.25rem,5vw,2.5rem);
+      display:flex; align-items:center; justify-content:space-between;
+      transition:background var(--mid-t) var(--ease),
+                 box-shadow var(--mid-t) var(--ease),
+                 padding var(--mid-t) var(--ease);
+    }
+    .navbar.scrolled {
+      background:rgba(250,248,244,.94);
+      backdrop-filter:blur(14px);
+      box-shadow:0 1px 0 var(--border);
+      padding:.6rem clamp(1.25rem,5vw,2.5rem);
+    }
+    .nav-name {
+      font-family:'Lora', serif;
+      font-size:1.1rem; font-weight:600;
+      color:var(--deep); letter-spacing:.01em;
+    }
+    .nav-name span { font-weight:400; font-style:italic; color:var(--sage); }
+    .nav-links { display:flex; align-items:center; gap:2rem; }
+    .nav-links a {
+      font-size:.75rem; font-weight:600;
+      letter-spacing:.14em; text-transform:uppercase;
+      color:var(--text-muted);
+      transition:color var(--fast) var(--ease);
+    }
+    .nav-links a:hover { color:var(--deep); }
+    .nav-links a:focus-visible { outline:2px solid var(--olive); outline-offset:3px; }
+    .nav-cta {
+      padding:.5rem 1.3rem;
+      background:var(--olive); color:#fff;
+      font-size:.72rem; font-weight:700;
+      letter-spacing:.14em; text-transform:uppercase;
+      border-radius:99px;
+      transition:background var(--fast) var(--ease), transform var(--fast) var(--ease);
+    }
+    .nav-cta:hover { background:var(--deep); transform:translateY(-1px); }
+    .nav-cta:focus-visible { outline:2px solid var(--olive); outline-offset:3px; }
+
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; z-index:801; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--deep); transition:all var(--mid-t) var(--ease); }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      position:fixed; inset:0; z-index:799;
+      background:rgba(250,248,244,.97);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:2.5rem; opacity:0; pointer-events:none;
+      transition:opacity var(--mid-t) var(--ease);
+    }
+    .mobile-menu.open { opacity:1; pointer-events:auto; }
+    .mobile-menu a {
+      font-family:'Lora', serif; font-size:1.7rem; color:var(--deep);
+      transition:color var(--fast) var(--ease);
+    }
+    .mobile-menu a:hover { color:var(--olive); }
+
+    /* ── BUTTONS ─────────────────────────────── */
+    .btn {
+      display:inline-flex; align-items:center; gap:.55rem;
+      padding:.85rem 1.9rem; border-radius:99px;
+      font-family:'Raleway', sans-serif;
+      font-size:.78rem; font-weight:700;
+      letter-spacing:.14em; text-transform:uppercase;
+      transition:all var(--fast) var(--ease); cursor:pointer;
+    }
+    .btn:focus-visible { outline:2px solid var(--olive); outline-offset:3px; }
+    .btn-primary { background:var(--olive); color:#fff; }
+    .btn-primary:hover { background:var(--deep); transform:translateY(-2px); box-shadow:0 8px 24px rgba(34,61,44,.2); }
+    .btn-outline { border:2px solid var(--sage); color:var(--deep); }
+    .btn-outline:hover { background:var(--mint-dim); border-color:var(--deep); }
+    .btn-wpp { background:#25D366; color:#fff; }
+    .btn-wpp:hover { background:#1ebe5a; transform:translateY(-2px); }
+    .btn-wpp svg { width:18px; height:18px; fill:#fff; }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      padding:clamp(5rem,9vw,7rem) 0 clamp(2.5rem,5vw,4rem);
+      background:var(--cream); overflow:hidden; position:relative;
+    }
+    .hero::before {
+      content:''; position:absolute;
+      top:-120px; right:-80px;
+      width:clamp(300px,45vw,580px); height:clamp(300px,45vw,580px);
+      background:radial-gradient(circle, var(--mint) 0%, transparent 70%);
+      opacity:.5; pointer-events:none;
+    }
+    .hero-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:clamp(2rem,4vw,3.5rem); align-items:center;
+      position:relative; z-index:1;
+    }
+    .hero-crp {
+      display:inline-flex; align-items:center; gap:.5rem;
+      background:var(--mint-dim); border:1px solid var(--border);
+      padding:.35rem .9rem; border-radius:99px;
+      font-size:.7rem; font-weight:700; letter-spacing:.15em;
+      text-transform:uppercase; color:var(--sage);
+      margin-bottom:1.25rem;
+    }
+    .hero-crp svg { width:13px; height:13px; stroke:var(--sage); fill:none; stroke-width:2; stroke-linecap:round; }
+    .hero-text { display:flex; flex-direction:column; gap:.75rem; }
+    .hero-desc { font-size:1rem; line-height:1.8; color:var(--text-muted); max-width:480px; }
+    .hero-badges {
+      display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.25rem;
+    }
+    .badge {
+      display:inline-flex; align-items:center; gap:.4rem;
+      background:var(--white); border:1px solid var(--border);
+      padding:.38rem .9rem; border-radius:99px;
+      font-size:.72rem; font-weight:600; color:var(--sage);
+    }
+    .badge svg { width:13px; height:13px; stroke:var(--olive); fill:none; stroke-width:2; stroke-linecap:round; }
+    .hero-actions { display:flex; gap:.85rem; flex-wrap:wrap; margin-top:.5rem; }
+
+    .hero-img-wrap { position:relative; }
+    .hero-img-blob {
+      position:absolute; inset:-8%; z-index:0;
+      background:radial-gradient(ellipse at 60% 40%, var(--mint) 0%, transparent 65%);
+      opacity:.7;
+    }
+    .hero-img-wrap img {
+      position:relative; z-index:1;
+      width:100%; height:clamp(420px,50vw,580px);
+      object-fit:cover; object-position:top center;
+      border-radius:40% 60% 55% 45% / 45% 40% 60% 55%;
+      box-shadow:0 24px 64px rgba(34,61,44,.15);
+    }
+    .hero-stat {
+      position:absolute; z-index:2;
+      background:var(--white); border-radius:var(--radius);
+      padding:.85rem 1.2rem;
+      box-shadow:0 8px 32px rgba(34,61,44,.1);
+      display:flex; flex-direction:column;
+    }
+    .hero-stat.s1 { bottom:10%; left:-5%; }
+    .hero-stat.s2 { top:12%; right:-4%; }
+    .hero-stat strong {
+      font-family:'Lora', serif; font-size:1.6rem;
+      font-weight:700; color:var(--deep); line-height:1;
+    }
+    .hero-stat small {
+      font-size:.65rem; font-weight:600;
+      letter-spacing:.12em; text-transform:uppercase; color:var(--mid);
+      margin-top:.2rem;
+    }
+
+    /* ── SOBRE ───────────────────────────────── */
+    .sobre {
+      padding:clamp(4rem,8vw,7rem) 0;
+      background:var(--cream-2);
+    }
+    .sobre-grid {
+      display:grid; grid-template-columns:1fr 1.2fr;
+      gap:clamp(3rem,6vw,5rem); align-items:start;
+    }
+    .sobre-sticky { position:sticky; top:7rem; }
+    .sobre-quote {
+      font-family:'Lora', serif; font-style:italic;
+      font-size:1.2rem; line-height:1.75;
+      color:var(--deep);
+      border-left:3px solid var(--olive);
+      padding-left:1.25rem; margin:1.5rem 0;
+    }
+    .sobre-img {
+      width:100%; aspect-ratio:4/5;
+      object-fit:cover; object-position:top;
+      border-radius:var(--radius-lg);
+      box-shadow:0 16px 48px rgba(34,61,44,.12);
+    }
+    .sobre-text { display:flex; flex-direction:column; gap:1.1rem; }
+    .sobre-p { font-size:.95rem; line-height:1.9; color:var(--text-muted); }
+
+    /* ── GESTALT ─────────────────────────────── */
+    .gestalt {
+      padding:clamp(4rem,8vw,7rem) 0;
+      background:var(--deep); position:relative; overflow:hidden;
+    }
+    .gestalt::before {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse at 80% 20%, rgba(107,130,60,.3) 0%, transparent 60%);
+      pointer-events:none;
+    }
+    .gestalt-inner {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:clamp(3rem,6vw,5rem); align-items:center;
+      position:relative; z-index:1;
+    }
+    .gestalt-text .tag { color:var(--mint); }
+    .gestalt-text .h2 { color:var(--mint); }
+    .gestalt-text .h2 em { color:var(--mint); opacity:.7; }
+    .gestalt-text .divider { background:linear-gradient(90deg,var(--mint),transparent); }
+    .gestalt-p { font-size:.95rem; line-height:1.9; color:rgba(218,235,195,.75); }
+    .gestalt-cards { display:flex; flex-direction:column; gap:1rem; }
+    .gestalt-card {
+      background:rgba(218,235,195,.08); border:1px solid rgba(218,235,195,.15);
+      border-radius:var(--radius); padding:1.4rem 1.5rem;
+      display:flex; gap:1rem; align-items:flex-start;
+      transition:background var(--mid-t) var(--ease), border-color var(--mid-t) var(--ease);
+    }
+    .gestalt-card:hover { background:rgba(218,235,195,.14); border-color:rgba(218,235,195,.3); }
+    .gestalt-card-icon {
+      width:40px; height:40px; border-radius:var(--radius-sm);
+      background:rgba(218,235,195,.12);
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .gestalt-card-icon svg { width:20px; height:20px; stroke:var(--mint); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .gestalt-card-title { font-family:'Lora', serif; font-size:.98rem; font-weight:600; color:var(--mint); margin-bottom:.3rem; }
+    .gestalt-card-desc { font-size:.85rem; line-height:1.7; color:rgba(218,235,195,.65); }
+
+    /* ── ESPECIALIDADES ─────────────────────── */
+    .especialidades {
+      padding:clamp(4rem,8vw,7rem) 0;
+      background:var(--cream-2);
+    }
+    .espec-head { text-align:center; margin-bottom:3rem; }
+    .espec-head .divider { margin:auto; }
+    .espec-tags {
+      display:flex; flex-wrap:wrap; gap:.75rem;
+      justify-content:center; max-width:780px; margin:0 auto;
+    }
+    .espec-tag {
+      padding:.65rem 1.4rem; border-radius:99px;
+      border:1px solid var(--border);
+      background:var(--white);
+      font-size:.88rem; font-weight:500; color:var(--text);
+      transition:background var(--fast) var(--ease),
+                 border-color var(--fast) var(--ease),
+                 color var(--fast) var(--ease);
+    }
+    .espec-tag:hover { background:var(--mint); border-color:var(--sage); color:var(--deep); }
+    .espec-tag.outros {
+      background:var(--mint-dim); border-color:var(--sage);
+      color:var(--sage); font-style:italic;
+    }
+
+    /* ── ATENDIMENTO ─────────────────────────── */
+    .atendimento {
+      padding:clamp(4rem,8vw,7rem) 0;
+      background:var(--cream);
+    }
+    .atendimento-head { text-align:center; margin-bottom:3.5rem; }
+    .atendimento-head .divider { margin:auto; }
+    .atendimento-cards {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:1.5rem; max-width:820px; margin:0 auto;
+    }
+    .at-card {
+      border:1px solid var(--border);
+      border-radius:var(--radius-lg); padding:2.5rem 2rem;
+      display:flex; flex-direction:column; gap:1rem;
+      background:var(--white);
+      box-shadow:0 4px 24px rgba(34,61,44,.06);
+      transition:transform var(--mid-t) var(--ease), box-shadow var(--mid-t) var(--ease);
+    }
+    .at-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(34,61,44,.12); }
+    .at-card.featured { background:var(--deep); border-color:var(--deep); }
+    .at-icon {
+      width:52px; height:52px; border-radius:var(--radius-sm);
+      background:var(--mint-dim);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .at-card.featured .at-icon { background:rgba(218,235,195,.15); }
+    .at-icon svg { width:24px; height:24px; stroke:var(--olive); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .at-card.featured .at-icon svg { stroke:var(--mint); }
+    .at-title { font-family:'Lora', serif; font-size:1.35rem; font-weight:600; color:var(--deep); }
+    .at-card.featured .at-title { color:var(--mint); }
+    .at-desc { font-size:.9rem; line-height:1.75; color:var(--text-muted); }
+    .at-card.featured .at-desc { color:rgba(218,235,195,.7); }
+    .at-detail {
+      font-size:.78rem; font-weight:600; letter-spacing:.08em;
+      color:var(--sage); margin-top:auto;
+    }
+    .at-card.featured .at-detail { color:rgba(218,235,195,.5); }
+
+    /* ── CONTATO ─────────────────────────────── */
+    .contato {
+      padding:clamp(4rem,8vw,7rem) 0;
+      background:var(--mint-dim);
+    }
+    .contato-inner {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:clamp(3rem,6vw,5rem); align-items:start;
+    }
+    .contato-text { display:flex; flex-direction:column; gap:1.25rem; }
+    .contato-p { font-size:.95rem; line-height:1.85; color:var(--text-muted); }
+    .contato-items { display:flex; flex-direction:column; gap:0; margin-top:.5rem; border-top:1px solid var(--border); }
+    .contato-item {
+      display:flex; flex-direction:column; gap:.2rem;
+      padding:1rem 0; border-bottom:1px solid var(--border);
+    }
+    .contato-item-label {
+      font-size:.65rem; font-weight:700;
+      letter-spacing:.22em; text-transform:uppercase; color:var(--olive);
+    }
+    .contato-item-value { font-size:.95rem; color:var(--text); line-height:1.55; }
+
+    .contato-actions { display:flex; flex-direction:column; gap:.85rem; margin-top:.5rem; }
+    .btn-agendar {
+      display:flex; align-items:center; justify-content:center; gap:.7rem;
+      padding:1rem 2rem; border-radius:99px;
+      background:var(--deep); color:#fff;
+      font-family:'Raleway', sans-serif;
+      font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+      transition:background var(--fast) var(--ease), transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+    }
+    .btn-agendar:hover { background:var(--olive); transform:translateY(-2px); box-shadow:0 8px 28px rgba(34,61,44,.2); }
+    .btn-agendar:focus-visible { outline:2px solid var(--olive); outline-offset:3px; }
+    .btn-agendar svg { width:18px; height:18px; fill:#fff; flex-shrink:0; }
+
+    .social-row { display:flex; gap:.6rem; }
+    .social-btn {
+      display:inline-flex; align-items:center; gap:.5rem;
+      padding:.55rem 1.1rem; border-radius:99px;
+      border:1px solid var(--border); background:var(--white);
+      font-size:.72rem; font-weight:600; color:var(--sage);
+      transition:border-color var(--fast) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease);
+    }
+    .social-btn:hover { border-color:var(--olive); color:var(--deep); background:var(--mint-dim); }
+    .social-btn:focus-visible { outline:2px solid var(--olive); outline-offset:3px; }
+    .social-btn svg { width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+    .mapa-wrap {
+      border-radius:var(--radius-lg); overflow:hidden;
+      border:1px solid var(--border);
+      box-shadow:0 8px 32px rgba(34,61,44,.08);
+    }
+    .mapa-wrap iframe { display:block; width:100%; height:320px; border:none; }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer {
+      background:var(--deep); padding:2rem 1.5rem;
+      text-align:center;
+    }
+    .footer-name {
+      font-family:'Lora', serif; font-style:italic;
+      font-size:1.1rem; color:var(--mint); margin-bottom:.4rem;
+    }
+    .footer-text { font-size:.72rem; color:rgba(218,235,195,.4); letter-spacing:.08em; }
+    .footer-text a { color:rgba(218,235,195,.65); transition:color var(--fast); }
+    .footer-text a:hover { color:var(--mint); }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media (max-width:900px) {
+      .hero-grid,
+      .sobre-grid,
+      .gestalt-inner,
+      .contato-inner { grid-template-columns:1fr; }
+      .hero-img-wrap { max-width:420px; margin:0 auto; }
+      .hero-stat.s1 { left:0; }
+      .hero-stat.s2 { right:0; }
+      .sobre-sticky { position:static; }
+      .sobre-grid { direction:initial; }
+      .sobre-img-col { order:-1; }
+    }
+    @media (max-width:768px) {
+      .nav-links, .nav-cta { display:none; }
+      .hamburger { display:flex; }
+      .atendimento-cards { grid-template-columns:1fr; }
+      .sobre-img-desktop { display:none; }
+    }
+    @media (max-width:480px) {
+      .hero-actions { flex-direction:column; }
+      .hero-badges { gap:.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── WPP FLOAT ─────────────────────────── -->
+  <a href="https://wa.me/5547999951999" target="_blank" rel="noopener"
+     class="wpp-float" aria-label="Fale no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ── NAVBAR ─────────────────────────────── -->
+  <header>
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Menu principal">
+      <a href="#" class="nav-name" aria-label="Maísa Becker – Psicóloga Clínica">
+        Maísa Becker <span>Psicóloga</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#gestalt">Abordagem</a></li>
+        <li><a href="#atendimento">Atendimento</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="https://wa.me/5547999951999" target="_blank" rel="noopener"
+         class="nav-cta" aria-label="Agendar consulta pelo WhatsApp">Agendar</a>
+      <button class="hamburger" id="hamburger"
+              aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">
+      <a href="#sobre"        class="mobile-link">Sobre</a>
+      <a href="#gestalt"      class="mobile-link">Abordagem</a>
+      <a href="#atendimento"  class="mobile-link">Atendimento</a>
+      <a href="#contato"      class="mobile-link">Contato</a>
+      <a href="https://wa.me/5547999951999" target="_blank" rel="noopener"
+         class="btn btn-primary">Agendar Consulta</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ── HERO ──────────────────────────────── -->
+    <section class="hero" aria-label="Apresentação">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-text reveal">
+            <div class="hero-crp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              CRP 12/17531
+            </div>
+            <p class="tag">Psicóloga Clínica · Gestalt-terapeuta</p>
+            <h1 class="h1">Aqui e agora,<br><em style="font-style:italic; color:var(--olive);">eu sou</em></h1>
+            <div class="divider"></div>
+            <p class="hero-desc">
+              Psicóloga clínica há sete anos, ofereço um espaço de escuta acolhedora e com presença, de forma presencial e on-line.
+            </p>
+            <div class="hero-badges">
+              <span class="badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+                Online
+              </span>
+              <span class="badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Presencial, Brusque/SC
+              </span>
+              <span class="badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Formada desde 2018
+              </span>
+            </div>
+            <div class="hero-actions">
+              <a href="https://wa.me/5547999951999" target="_blank" rel="noopener"
+                 class="btn btn-primary" aria-label="Agendar consulta pelo WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Agendar Consulta
+              </a>
+              <a href="#sobre" class="btn btn-outline">Conheça minha história</a>
+            </div>
+          </div>
+
+          <div class="hero-img-wrap reveal d1">
+            <div class="hero-img-blob" aria-hidden="true"></div>
+            <img src="maisa.jpg" alt="Maísa Becker – Psicóloga Clínica e Gestalt-terapeuta" loading="eager" width="560" height="620">
+            <div class="hero-stat s1" aria-label="Mais de 6 anos de experiência clínica">
+              <strong>6+</strong>
+              <small>Anos de<br>experiência</small>
+            </div>
+            <div class="hero-stat s2" aria-label="Atendimento online e presencial">
+              <strong style="font-size:1.1rem">🌿</strong>
+              <small>Gestalt-<br>terapeuta</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SOBRE ──────────────────────────────── -->
+    <section class="sobre" id="sobre" aria-labelledby="sobre-title">
+      <div class="container">
+        <div class="sobre-grid">
+          <div class="sobre-sticky reveal">
+            <p class="tag">Quem sou eu</p>
+            <h2 class="h2" id="sobre-title">Uma mulher em<br>constante <em>transformação</em></h2>
+            <div class="divider"></div>
+            <blockquote class="sobre-quote">
+              "Meu papel é caminhar junto, ajudando a encontrar sentido e possibilidades ao longo do processo."
+            </blockquote>
+            <a href="https://wa.me/5547999951999" target="_blank" rel="noopener"
+               class="btn btn-primary" style="align-self:flex-start;"
+               aria-label="Agendar consulta pelo WhatsApp">
+              Vamos conversar
+            </a>
+          </div>
+
+          <div class="sobre-text reveal d1">
+            <div class="sobre-img-col">
+              <img src="maisa2.jpg" alt="Maísa Becker" class="sobre-img sobre-img-desktop" loading="lazy" width="460" height="575">
+            </div>
+            <p class="sobre-p">
+              Olá, sou Maísa, psicóloga clínica há sete anos. Atendo de forma presencial e on-line, oferecendo um espaço de escuta acolhedora e com presença.
+            </p>
+            <p class="sobre-p">
+              Sou especialista em Avaliação Psicológica, Psicologia Educacional e Psicologia Clínica com abordagem Gestáltica. Na Gestalt-terapia, compreendo o ser humano de forma integral, considerando sua história, suas relações e o modo como se coloca no mundo.
+            </p>
+            <p class="sobre-p">
+              Meu olhar é voltado para o que se mostra no momento presente, ajudando a ampliar a consciência sobre si mesmo e as próprias escolhas.
+            </p>
+            <p class="sobre-p" style="color:var(--sage); font-weight:500;">
+              Meu papel é caminhar junto, ajudando a encontrar sentido e possibilidades ao longo do processo. Te convido a este processo de descobertas e transformação.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── GESTALT ─────────────────────────────── -->
+    <section class="gestalt" id="gestalt" aria-labelledby="gestalt-title">
+      <div class="container">
+        <div class="gestalt-inner">
+          <div class="gestalt-text reveal">
+            <p class="tag">Minha Abordagem</p>
+            <h2 class="h2" id="gestalt-title" style="color:var(--mint);">
+              Gestalt-terapia:<br><em>presença e acolhimento</em>
+            </h2>
+            <div class="divider"></div>
+            <p class="gestalt-p">
+              Na Gestalt-terapia, encontrei mais do que uma abordagem — encontrei uma forma de viver e de me relacionar com o mundo. Um convite à presença, ao acolhimento da experiência como ela se apresenta, sem julgamentos, com abertura e curiosidade.
+            </p>
+            <p class="gestalt-p" style="margin-top:.85rem;">
+              Esse olhar me toca profundamente porque reconhece o outro de forma honesta, nas suas dores e potências, respeitando o ritmo e a singularidade de cada processo.
+            </p>
+          </div>
+
+          <div class="gestalt-cards reveal d1">
+            <div class="gestalt-card">
+              <div class="gestalt-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+              </div>
+              <div>
+                <p class="gestalt-card-title">Presença Plena</p>
+                <p class="gestalt-card-desc">Estou inteiramente presente no encontro terapêutico, criando um espaço genuíno de escuta e acolhimento sem julgamentos.</p>
+              </div>
+            </div>
+            <div class="gestalt-card">
+              <div class="gestalt-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              </div>
+              <div>
+                <p class="gestalt-card-title">Aqui e Agora</p>
+                <p class="gestalt-card-desc">A Gestalt valoriza o momento presente como ponto de partida para a transformação, conectando experiência, emoção e consciência.</p>
+              </div>
+            </div>
+            <div class="gestalt-card">
+              <div class="gestalt-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <div>
+                <p class="gestalt-card-title">Singularidade</p>
+                <p class="gestalt-card-desc">Cada pessoa e cada processo são únicos. Trabalho respeitando o ritmo, a história e as potências de quem me procura.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ESPECIALIDADES ────────────────────── -->
+    <section class="especialidades" aria-labelledby="espec-title">
+      <div class="container">
+        <div class="espec-head reveal">
+          <p class="tag">Áreas de Atuação</p>
+          <h2 class="h2" id="espec-title">O que posso te <em>ajudar</em></h2>
+          <div class="divider"></div>
+        </div>
+        <div class="espec-tags reveal d1">
+          <span class="espec-tag">Angústia</span>
+          <span class="espec-tag">Ansiedade</span>
+          <span class="espec-tag">Autoaceitação</span>
+          <span class="espec-tag">Autocobrança</span>
+          <span class="espec-tag">Autoconhecimento</span>
+          <span class="espec-tag">Autoestima</span>
+          <span class="espec-tag">Conflitos Familiares</span>
+          <span class="espec-tag">Depressão</span>
+          <span class="espec-tag">Estresse</span>
+          <span class="espec-tag outros">Entre outras</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ATENDIMENTO ────────────────────────── -->
+    <section class="atendimento" id="atendimento" aria-labelledby="atend-title">
+      <div class="container">
+        <div class="atendimento-head reveal">
+          <p class="tag">Como Atendo</p>
+          <h2 class="h2" id="atend-title">Modalidades de <em>Atendimento</em></h2>
+          <div class="divider"></div>
+        </div>
+        <div class="atendimento-cards">
+          <div class="at-card reveal d1">
+            <div class="at-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+            </div>
+            <p class="at-title">Online</p>
+            <p class="at-desc">Atendimento por videochamada, com a mesma qualidade e presença do presencial. Você escolhe o ambiente onde se sente mais confortável.</p>
+            <p class="at-detail">Disponível para todo o Brasil</p>
+          </div>
+          <div class="at-card featured reveal d2">
+            <div class="at-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <p class="at-title">Presencial</p>
+            <p class="at-desc">Consultas em Brusque/SC, em um espaço pensado para o seu acolhimento — onde você pode se sentir seguro para se abrir.</p>
+            <p class="at-detail">Edifício Arnoldo Bauer Schaefer, Centro, Brusque</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTATO ────────────────────────────── -->
+    <section class="contato" id="contato" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contato-inner">
+          <div class="contato-text reveal">
+            <p class="tag">Vamos Conversar</p>
+            <h2 class="h2" id="contato-title">Dê o primeiro <em>passo</em></h2>
+            <div class="divider"></div>
+            <p class="contato-p">
+              Buscar ajuda é um ato de coragem e autocuidado. Estou aqui para te receber com escuta, presença e respeito — no seu tempo e do seu jeito.
+            </p>
+            <div class="contato-items">
+              <div class="contato-item">
+                <p class="contato-item-label">Endereço</p>
+                <p class="contato-item-value">R. Padre Gatone, 20, Centro, Brusque, SC</p>
+              </div>
+              <div class="contato-item">
+                <p class="contato-item-label">WhatsApp</p>
+                <p class="contato-item-value">(47) 99995-1999</p>
+              </div>
+              <div class="contato-item">
+                <p class="contato-item-label">Instagram</p>
+                <p class="contato-item-value">@psimaisabecker</p>
+              </div>
+            </div>
+            <div class="contato-actions">
+              <a href="https://wa.me/5547999951999" target="_blank" rel="noopener"
+                 class="btn-agendar" aria-label="Agendar consulta pelo WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Agendar Consulta
+              </a>
+              <div class="social-row">
+                <a href="https://www.instagram.com/psimaisabecker" target="_blank" rel="noopener"
+                   class="social-btn" aria-label="Instagram @psimaisabecker">
+                  <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  Instagram
+                </a>
+                <a href="https://wa.me/5547999951999" target="_blank" rel="noopener"
+                   class="social-btn" aria-label="WhatsApp (47) 99995-1999">
+                  <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal d1">
+            <div class="mapa-wrap">
+              <iframe
+                src="https://maps.google.com/maps?q=R.+Padre+Gatone,+20,+Brusque,+SC,+Brasil&output=embed&hl=pt-BR&z=16"
+                title="Localização do consultório – R. Padre Gatone, 20, Brusque SC"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────── -->
+  <footer role="contentinfo">
+    <p class="footer-name">Maísa Becker</p>
+    <p class="footer-text">Psicóloga Clínica, CRP 12/17531, Brusque, SC, © 2026</p>
+    <p class="footer-text" style="margin-top:.4rem">
+      Desenvolvido por <a href="https://sanolab.com.br" target="_blank" rel="noopener">Sano Lab</a>
+    </p>
+  </footer>
+
+  <!-- ── SCRIPTS ────────────────────────────── -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function toggleMenu(open) {
+      const isOpen = open ?? !mobileMenu.classList.contains('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+    hamburger.addEventListener('click', () => toggleMenu());
+    document.querySelectorAll('.mobile-link, .mobile-menu .btn').forEach(el => {
+      el.addEventListener('click', () => toggleMenu(false));
+    });
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
